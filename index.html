@@ -20,7 +20,6 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    [hidden] { display: none !important; }
 
     body {
       display: grid;
@@ -46,7 +45,7 @@
     .identity {
       display: grid;
       justify-items: center;
-      gap: 24px;
+      gap: 21px;
       padding: 41px 20px 20px;
       text-align: center;
     }
@@ -71,7 +70,15 @@
       letter-spacing: -0.06em;
     }
 
-    .identity p { margin: 9px 0 0; color: var(--muted); }
+    .degree {
+      max-width: 30ch;
+      margin: 11px auto 0;
+      font-weight: 650;
+      text-wrap: balance;
+    }
+
+    .university { margin: 8px 0 0; }
+    .location { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 
     .details { padding: 4px 26px 28px; }
 
@@ -192,14 +199,16 @@
       <span class="monogram" aria-hidden="true">AM</span>
       <div>
         <h1 id="name">Arsen Muradyan</h1>
-        <p>Bocconi University</p>
+        <p class="degree">BSc in International Economics and Management</p>
+        <p class="university">Bocconi University</p>
+        <p class="location">Milan, Italy</p>
       </div>
     </header>
 
     <section class="details" aria-label="Contact details">
-      <button class="action save" id="save-contact" type="button" hidden>
+      <a class="action save" id="save-contact" href="Arsen-Muradyan.vcf">
         <span class="save-icon" aria-hidden="true">↓</span> Save contact
-      </button>
+      </a>
       <ul class="links">
         <li>
           <a class="link" id="linkedin" href="https://www.linkedin.com/in/arsen-muradyan-19311638a/">
@@ -221,54 +230,5 @@
       </a>
     </section>
   </main>
-
-  <script>
-    const saveButton = document.querySelector('#save-contact');
-
-    function escapeVCard(value) {
-      return value.replace(/\\/g, '\\\\')
-        .replace(/\r\n|\r|\n/g, '\\n')
-        .replace(/[,;]/g, '\\$&');
-    }
-
-    function downloadVCard(file) {
-      const url = URL.createObjectURL(file);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = file.name;
-      document.body.append(link);
-      link.click();
-      link.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 30000);
-    }
-
-    saveButton.hidden = false;
-    saveButton.addEventListener('click', async () => {
-      const name = document.querySelector('#name').textContent.trim();
-      const email = document.querySelector('#email').href.slice('mailto:'.length);
-      const linkedIn = document.querySelector('#linkedin').href;
-      const lines = [
-        'BEGIN:VCARD',
-        'VERSION:3.0',
-        'N:Muradyan;Arsen;;;',
-        'FN:' + escapeVCard(name),
-        'EMAIL;TYPE=INTERNET:' + escapeVCard(email),
-        'URL:' + escapeVCard(linkedIn),
-        'END:VCARD',
-        '',
-      ];
-      const file = new File([lines.join('\r\n')], 'Arsen-Muradyan.vcf', { type: 'text/vcard' });
-
-      if (navigator.canShare?.({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], title: name });
-          return;
-        } catch (error) {
-          if (error.name === 'AbortError') return;
-        }
-      }
-      downloadVCard(file);
-    });
-  </script>
 </body>
 </html>

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <meta name="description" content="Arsen Muradyan’s digital business card.">
+  <title>Arsen Muradyan</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f6ef;
+      --ink: #1d2c42;
+      --muted: #525d70;
+      --rule: #d8dce2;
+      --action: #24354d;
+      --action-text: #fff9e9;
+      --icon-background: #e8ecf1;
+      --serif: Georgia, 'Times New Roman', serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      place-items: center;
+      margin: 0;
+      padding: 14px;
+      background: radial-gradient(ellipse at 24% 0%, #f1f3f5, #e2e7ee 80%);
+      color: var(--ink);
+      font: 14px/1.4 system-ui, -apple-system, sans-serif;
+    }
+
+    .card {
+      width: min(100%, 362px);
+      overflow: hidden;
+      border: 1px solid #a6adb9;
+      border-radius: 16px;
+      background: var(--paper);
+      box-shadow: 0 16px 42px #13201726;
+    }
+
+    .identity {
+      display: grid;
+      justify-items: center;
+      gap: 24px;
+      padding: 41px 20px 20px;
+      text-align: center;
+    }
+
+    .monogram {
+      display: grid;
+      width: 72px;
+      height: 72px;
+      place-items: center;
+      padding-right: 0.1em;
+      border-radius: 15px;
+      background: var(--action);
+      color: #f2e9d5;
+      box-shadow: 0 6px 0 #d2d8df;
+      font: 31px/1 var(--serif);
+      letter-spacing: -0.1em;
+    }
+
+    h1 {
+      margin: 0;
+      font: 400 34px/1.05 var(--serif);
+      letter-spacing: -0.06em;
+    }
+
+    .identity p { margin: 9px 0 0; color: var(--muted); }
+
+    .details { padding: 4px 26px 28px; }
+
+    .links {
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--rule);
+      list-style: none;
+    }
+
+    .link {
+      display: grid;
+      grid-template-columns: 37px minmax(0, 1fr) 12px;
+      align-items: center;
+      gap: 11px;
+      min-height: 60px;
+      padding: 6px 3px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .link-title { display: block; font-weight: 650; }
+    .link-note {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .arrow { color: var(--muted); }
+
+    .icon {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      place-items: center;
+      border: 1px solid var(--rule);
+      border-radius: 9px;
+      background: var(--icon-background);
+    }
+
+    .linkedin-icon { font-size: 16px; font-weight: 750; letter-spacing: -0.045em; }
+
+    .mail-icon::before {
+      grid-area: 1 / 1;
+      width: 17px;
+      height: 12px;
+      border: 1.4px solid currentColor;
+      border-radius: 2px;
+      content: '';
+    }
+
+    .mail-icon::after {
+      grid-area: 1 / 1;
+      width: 8px;
+      height: 8px;
+      border-right: 1.4px solid currentColor;
+      border-bottom: 1.4px solid currentColor;
+      transform: translateY(-3px) rotate(45deg);
+      content: '';
+    }
+
+    .action {
+      display: flex;
+      width: 100%;
+      min-height: 46px;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 5px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      font: inherit;
+      font-weight: 650;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .save {
+      margin-bottom: 21px;
+      background: var(--action);
+      color: var(--action-text);
+      cursor: pointer;
+    }
+
+    .save:hover { background: #314766; }
+    .save-icon { font-size: 18px; font-weight: 400; }
+
+    .cv {
+      margin-top: 15px;
+      border-color: var(--rule);
+      color: var(--ink);
+    }
+
+    .cv-icon {
+      width: 12px;
+      height: 15px;
+      border: 1.4px solid currentColor;
+      border-radius: 2px;
+      font: 10px/12px system-ui, sans-serif;
+    }
+
+    .cv:hover, .link:hover { background: var(--icon-background); }
+
+    :focus-visible { outline: 2px solid #315785; outline-offset: 3px; }
+
+    @media (max-width: 345px) {
+      h1 { font-size: 30px; }
+      .details { padding-inline: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="name">
+    <header class="identity">
+      <span class="monogram" aria-hidden="true">AM</span>
+      <div>
+        <h1 id="name">Arsen Muradyan</h1>
+        <p>Bocconi University</p>
+      </div>
+    </header>
+
+    <section class="details" aria-label="Contact details">
+      <button class="action save" id="save-contact" type="button" hidden>
+        <span class="save-icon" aria-hidden="true">↓</span> Save contact
+      </button>
+      <ul class="links">
+        <li>
+          <a class="link" id="linkedin" href="https://www.linkedin.com/in/arsen-muradyan-19311638a/">
+            <span class="icon linkedin-icon" aria-hidden="true">in</span>
+            <span><strong class="link-title">LinkedIn</strong><span class="link-note">View profile</span></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="link" id="email" href="mailto:arsmuradyann@gmail.com">
+            <span class="icon mail-icon" aria-hidden="true"></span>
+            <span><strong class="link-title">Email</strong><span class="link-note">arsmuradyann@gmail.com</span></span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+      <a class="action cv" href="cv.pdf" download="Arsen-Muradyan-CV.pdf">
+        <span class="cv-icon" aria-hidden="true">↓</span> Download CV
+      </a>
+    </section>
+  </main>
+
+  <script>
+    const saveButton = document.querySelector('#save-contact');
+
+    function escapeVCard(value) {
+      return value.replace(/\\/g, '\\\\')
+        .replace(/\r\n|\r|\n/g, '\\n')
+        .replace(/[,;]/g, '\\$&');
+    }
+
+    function downloadVCard(file) {
+      const url = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = file.name;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+    }
+
+    saveButton.hidden = false;
+    saveButton.addEventListener('click', async () => {
+      const name = document.querySelector('#name').textContent.trim();
+      const email = document.querySelector('#email').href.slice('mailto:'.length);
+      const linkedIn = document.querySelector('#linkedin').href;
+      const lines = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Muradyan;Arsen;;;',
+        'FN:' + escapeVCard(name),
+        'EMAIL;TYPE=INTERNET:' + escapeVCard(email),
+        'URL:' + escapeVCard(linkedIn),
+        'END:VCARD',
+        '',
+      ];
+      const file = new File([lines.join('\r\n')], 'Arsen-Muradyan.vcf', { type: 'text/vcard' });
+
+      if (navigator.canShare?.({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: name });
+          return;
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+        }
+      }
+      downloadVCard(file);
+    });
+  </script>
+</body>
+</html>
